@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Lint and test the plugin
+        run: |
+          find . -name '*.php' -print0 | xargs -0 -n1 php -l
+          node --check assets/admin.js
+          php tests/run.php
+      - name: Check the release version
+        run: |
+          php -r '
+          $tag = substr($argv[1], 1);
+          $plugin = file_get_contents("sutil-404.php");
+          $readme = file_get_contents("readme.txt");
+          preg_match("/^\\s*\\*\\s*Version:\\s*(\\S+)/m", $plugin, $header);
+          preg_match("/define\\(\\s*\\x27SUTIL_404_VERSION\\x27,\\s*\\x27([^\\x27]+)\\x27/", $plugin, $constant);
+          preg_match("/^Stable tag:\\s*(\\S+)/m", $readme, $readmeTag);
+          if ($tag === "" || ($header[1] ?? null) !== $tag || ($constant[1] ?? null) !== $tag || ($readmeTag[1] ?? null) !== $tag) {
+              fwrite(STDERR, "The tag must match the plugin versions.\n");
+              exit(1);
+          }
+          ' "$GITHUB_REF_NAME"
+      - name: Build the release ZIP
+        run: |
+          git archive --format=zip --prefix=sutil-404/ -o sutil-404.zip HEAD
+          unzip -t sutil-404.zip
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" sutil-404.zip --verify-tag --title "Sutil 404 $GITHUB_REF_NAME" --generate-notes
