@@ -143,8 +143,21 @@
   display: none;
 }
 
-.s404-page a.s404-button:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .s404-page .s404-button:hover {
+    box-shadow: 0 0.4rem 0.85rem rgb(0 0 0 / 24%);
+    text-decoration: none;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .s404-page .s404-button {
+    transition: transform 160ms ease-out, box-shadow 160ms ease-out;
+  }
+
+  .s404-page .s404-button:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .s404-page a.s404-button:focus-visible {
