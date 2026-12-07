@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+.github export-ignore
+.wordpress-org export-ignore
+docs export-ignore
+tests export-ignore
+assets/scss export-ignore
+.editorconfig export-ignore
+.gitattributes export-ignore
+.gitignore export-ignore
+README.md export-ignore
+CONTRIBUTING.md export-ignore
+SECURITY.md export-ignore
