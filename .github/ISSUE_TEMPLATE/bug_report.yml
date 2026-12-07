@@ -1,0 +1,26 @@
+name: Report a bug
+description: Report a problem with the Sutil 404 page or settings.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: Describe the result you saw and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      placeholder: Open Settings → Sutil 404, save a layout, and visit a missing URL.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: WordPress version, PHP version, Sutil 404 version, theme, and browser.
+    validations:
+      required: true
