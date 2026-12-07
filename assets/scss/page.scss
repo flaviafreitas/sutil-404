@@ -76,10 +76,6 @@
   text-align: center;
 }
 
-.s404-page--centered .s404-message {
-  margin-inline: auto;
-}
-
 .s404-page--centered .s404-content,
 .s404-page--split .s404-content {
   box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 16%);
@@ -127,7 +123,6 @@
 }
 
 .s404-page .s404-message {
-  max-width: 35ch;
   margin-block: 1rem 1.75rem;
   color: inherit;
 }
