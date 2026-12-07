@@ -1,0 +1,17 @@
+{
+  "domain": "sutil-404",
+  "locale_data": {
+    "sutil-404": {
+      "": {
+        "domain": "sutil-404",
+        "lang": "pt_BR",
+        "plural-forms": "nplurals=2; plural=(n > 1);"
+      },
+      "Unsaved changes": ["Alterações não salvas"],
+      "Choose image": ["Escolher imagem"],
+      "Use image": ["Usar imagem"],
+      "Settings loaded into the preview. Save changes to apply them.": ["Configurações carregadas na prévia. Salve as alterações para aplicá-las."],
+      "Choose a JSON file exported by Sutil 404.": ["Escolha um arquivo JSON exportado pelo Sutil 404."]
+    }
+  }
+}

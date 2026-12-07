@@ -9,6 +9,7 @@
  * Author: flaviafreitas
  * License: GPL-2.0-or-later
  * Text Domain: sutil-404
+ * Domain Path: /languages
  */
 
 declare(strict_types=1);
@@ -24,6 +25,9 @@ require_once __DIR__ . '/includes/Options.php';
 require_once __DIR__ . '/includes/ErrorPageRenderer.php';
 
 register_activation_hook( __FILE__, array( Sutil404\Options::class, 'initialize' ) );
+add_action( 'init', static function (): void {
+    load_plugin_textdomain( 'sutil-404', false, dirname( plugin_basename( SUTIL_404_FILE ) ) . '/languages' );
+} );
 add_action( 'wp_initialize_site', array( Sutil404\Options::class, 'initializeSite' ), 100 );
 Sutil404\ErrorPageRenderer::register();
 

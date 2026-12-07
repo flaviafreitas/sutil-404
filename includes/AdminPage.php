@@ -52,7 +52,7 @@ final class AdminPage
         ErrorPageRenderer::enqueueStyle();
         wp_enqueue_style( 'sutil-404-admin', plugins_url( 'assets/admin.css', SUTIL_404_FILE ), array( 'sutil-404' ), SUTIL_404_VERSION );
         wp_enqueue_script( 'sutil-404-admin', plugins_url( 'assets/admin.js', SUTIL_404_FILE ), array( 'media-editor', 'wp-i18n' ), SUTIL_404_VERSION, true );
-        wp_set_script_translations( 'sutil-404-admin', 'sutil-404' );
+        wp_set_script_translations( 'sutil-404-admin', 'sutil-404', dirname( SUTIL_404_FILE ) . '/languages' );
     }
 
     public static function reset(): void
