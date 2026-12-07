@@ -12,9 +12,16 @@
   min-height: 100vh;
   min-height: 100svh;
   padding: clamp(1.25rem, 6cqw, 5rem);
+  padding-block-end: calc(clamp(1.25rem, 6cqw, 5rem) + var(--s404-footer-overlap, 0px));
   background: linear-gradient(140deg, var(--s404-background), var(--s404-background-end)), #fff;
   color: var(--s404-foreground);
   font: 400 1rem/1.55 system-ui, sans-serif;
+}
+
+.s404-body .s404-page + .s404-overlapping-footer {
+  position: relative;
+  z-index: 1;
+  margin-block-start: calc(-1 * var(--s404-footer-overlap));
 }
 
 .s404-page [hidden] {
@@ -82,7 +89,7 @@
 }
 
 .s404-page--split .s404-code {
-  padding-block: 1.5rem;
+  padding-block: 5rem;
   border-radius: var(--s404-radius) var(--s404-radius) 0 0;
   background: var(--s404-accent);
   color: var(--s404-button-text);

@@ -20,6 +20,7 @@ final class ErrorPageRenderer
         }
 
         add_action( 'wp_enqueue_scripts', array( self::class, 'enqueueStyle' ) );
+        add_action( 'wp_enqueue_scripts', array( self::class, 'enqueueScript' ) );
         add_filter( 'pre_get_document_title', array( self::class, 'documentTitle' ) );
         return dirname( __DIR__ ) . '/templates/404.php';
     }
@@ -32,6 +33,11 @@ final class ErrorPageRenderer
     public static function enqueueStyle(): void
     {
         wp_enqueue_style( 'sutil-404', plugins_url( 'assets/page.css', SUTIL_404_FILE ), array(), SUTIL_404_VERSION );
+    }
+
+    public static function enqueueScript(): void
+    {
+        wp_enqueue_script( 'sutil-404-page', plugins_url( 'assets/page.js', SUTIL_404_FILE ), array(), SUTIL_404_VERSION, true );
     }
 
     public static function logoUrl( int $id ): string

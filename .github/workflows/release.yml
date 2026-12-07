@@ -24,6 +24,7 @@ jobs:
         run: |
           find . -name '*.php' -print0 | xargs -0 -n1 php -l
           node --check assets/admin.js
+          node --check assets/page.js
           php tests/run.php
       - name: Check the release version
         run: |
