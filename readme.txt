@@ -44,7 +44,7 @@ The file transfers portable settings. Choose the logo and background image in th
 
 1. Settings screen with a live Split layout preview.
 2. Split layout on a public 404 page.
-3. Centered layout using the Midnight preset.
+3. Centered layout using the Forest Night preset.
 4. Minimal layout with the default colors.
 
 == Changelog ==

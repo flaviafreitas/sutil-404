@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Introduced four presets with palettes designed for Sutil 404.
 - Added optional looping animations for the 404 number with reduced-motion support.
 - Added opacity controls to the color pickers and a toggle for the optional gradient.
 

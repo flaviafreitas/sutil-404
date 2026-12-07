@@ -69,10 +69,10 @@ final class AdminPage
     private static function presets(): array
     {
         return array(
-            __( 'Daylight', 'sutil-404' )          => array( 'centered', '#f1f5f9', '', '#ffffff', '#0f172a', 8 ),
-            __( 'Midnight', 'sutil-404' )     => array( 'centered', '#090d16', '#1e293b', '#111827', '#38bdf8', 16 ),
-            __( 'Split', 'sutil-404' )       => array( 'split', '#1e1b4b', '#312e81', '#ffffff', '#4f46e5', 8 ),
-            __( 'Minimal', 'sutil-404' )    => array( 'minimal', '#f6f2ea', '', '#ffffff', '#214d3b', 8 ),
+            __( 'Morning Mist', 'sutil-404' ) => array( 'centered', '#deebe8', '', '#fbfdfb', '#285a57', 16 ),
+            __( 'Forest Night', 'sutil-404' ) => array( 'centered', '#101d17', '#304235', '#1b2b23', '#b9d18c', 8 ),
+            __( 'Terracotta', 'sutil-404' )   => array( 'split', '#ecc6ad', '#cf987f', '#fff7ed', '#863e29', 16 ),
+            __( 'Warm Paper', 'sutil-404' )   => array( 'minimal', '#f6f2ea', '', '#ffffff', '#214d3b', 8 ),
         );
     }
 
