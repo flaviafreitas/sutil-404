@@ -21,7 +21,9 @@ final class ErrorPageRenderer
 
         add_action( 'wp_enqueue_scripts', array( self::class, 'enqueueStyle' ) );
         add_action( 'wp_enqueue_scripts', array( self::class, 'enqueueScript' ) );
-        add_filter( 'pre_get_document_title', array( self::class, 'documentTitle' ) );
+        add_filter( 'pre_get_document_title', array( self::class, 'documentTitle' ), 99 );
+        add_filter( 'wp_title', array( self::class, 'documentTitle' ), 99 );
+        add_filter( 'wpseo_title', array( self::class, 'documentTitle' ), 99 );
         return dirname( __DIR__ ) . '/templates/404.php';
     }
 
