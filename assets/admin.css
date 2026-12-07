@@ -1,0 +1,354 @@
+.s404-settings {
+  --s404-admin-offset: 32px;
+  --s404-border: #dcdcde;
+  --s404-ui-accent: var(--wp-admin-theme-color, #2271b1);
+  max-width: 100rem;
+}
+
+.s404-editor-header {
+  position: sticky;
+  z-index: 2;
+  top: var(--s404-admin-offset);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  min-height: 3.5rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--s404-border);
+  background: #f0f0f1;
+}
+
+.s404-editor-title,
+.s404-editor-actions,
+.s404-inline-actions,
+.s404-preview-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.s404-editor-title,
+.s404-editor-actions {
+  gap: 0.5rem 1rem;
+}
+
+.s404-editor-title h1 {
+  padding: 0;
+}
+
+.s404-editor-title .s404-field {
+  margin: 0;
+}
+
+#s404-save-status {
+  color: #50575e;
+}
+
+#s404-save-status:empty,
+#s404-transfer-status:empty,
+.s404-editor-actions .s404-jump-preview {
+  display: none;
+}
+
+.s404-admin {
+  display: grid;
+  grid-template-columns: minmax(19rem, 26rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.s404-controls,
+.s404-preview-column {
+  min-width: 0;
+  border: 1px solid var(--s404-border);
+  border-radius: 0.375rem;
+  background: #fff;
+}
+
+.s404-tabs {
+  display: flex;
+  padding-inline: 0.75rem;
+  border-bottom: 1px solid var(--s404-border);
+}
+
+.s404-tabs button {
+  flex: 1;
+  min-height: 2.875rem;
+  padding: 0.5rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: #50575e;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.s404-tabs button[aria-selected="true"] {
+  color: var(--s404-ui-accent);
+  border-bottom-color: currentColor;
+}
+
+.s404-tabs button:focus-visible,
+.s404-disclosure summary:focus-visible {
+  outline: 2px solid var(--s404-ui-accent);
+  outline-offset: -2px;
+}
+
+.s404-tab-panel,
+.s404-preview-toolbar {
+  padding: 1.125rem 1.25rem;
+}
+
+.s404-tab-panel[role="tabpanel"]:focus-visible {
+  outline: 2px solid var(--s404-ui-accent);
+  outline-offset: -2px;
+}
+
+.s404-tab-panel + .s404-tab-panel:not([role="tabpanel"]) {
+  border-top: 1px solid var(--s404-border);
+}
+
+.s404-field {
+  display: grid;
+  gap: 0.4rem;
+  min-inline-size: 0;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.s404-field:first-child,
+.s404-home-controls .s404-toggle {
+  margin-top: 0;
+}
+
+.s404-field legend {
+  padding: 0;
+}
+
+.s404-field span,
+.s404-field legend {
+  font-weight: 600;
+}
+
+.s404-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 3.75rem;
+  resize: vertical;
+}
+
+.s404-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.s404-toggle input[type="checkbox"] {
+  flex: none;
+  margin: 0;
+}
+
+.s404-home-controls {
+  padding-top: 0.375rem;
+}
+
+.s404-home-controls .s404-field {
+  margin-top: 0;
+}
+
+.s404-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.s404-preset-grid .s404-preset {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.375rem 0.625rem;
+  white-space: normal;
+  text-align: start;
+}
+
+.s404-preset-swatch {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid rgb(0 0 0 / 12%);
+  border-radius: 0.2rem;
+  background:
+    linear-gradient(135deg, var(--s404-swatch-start), var(--s404-swatch-end)) 0 0 / 60% 100% no-repeat,
+    var(--s404-swatch-accent);
+}
+
+.s404-preset-grid .s404-preset[aria-pressed="true"],
+.s404-preview-toolbar .button[aria-pressed="true"] {
+  border-color: var(--s404-ui-accent);
+  background: var(--s404-ui-accent);
+  color: #fff;
+}
+
+.s404-appearance {
+  padding-block: 0;
+}
+
+.s404-disclosure {
+  padding: 0.875rem 0;
+}
+
+.s404-disclosure + .s404-disclosure,
+.s404-tools {
+  border-top: 1px solid var(--s404-border);
+}
+
+.s404-disclosure summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.s404-disclosure summary::marker {
+  color: #50575e;
+}
+
+.s404-tools {
+  padding-inline: 1.25rem;
+}
+
+.s404-tools button[form="s404-reset-form"] {
+  margin-top: 0.75rem;
+}
+
+.s404-color-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.s404-gradient-toggle:has(input:not(:checked)) + .s404-color-controls {
+  display: none;
+}
+
+.s404-color-controls input[type="color"] {
+  width: 3rem;
+  height: 2.25rem;
+}
+
+.s404-opacity-control,
+.s404-field:has(> input[type="range"]) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.s404-opacity-control span {
+  font-weight: 400;
+}
+
+.s404-opacity-control input,
+.s404-field > input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+}
+
+.s404-media-thumb {
+  max-width: 100%;
+  max-height: 5rem;
+  object-fit: contain;
+  justify-self: start;
+}
+
+.s404-preview-column {
+  position: sticky;
+  top: calc(var(--s404-admin-offset) + 5rem);
+  scroll-margin-top: calc(var(--s404-admin-offset) + 7rem);
+}
+
+.s404-preview-toolbar {
+  justify-content: space-between;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--s404-border);
+}
+
+.s404-preview-toolbar h2 {
+  margin: 0;
+}
+
+#s404-preview-disabled {
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  background: #f0f6fc;
+}
+
+#s404-preview {
+  container-type: inline-size;
+  margin-inline: auto;
+}
+
+#s404-preview.s404-mobile {
+  max-width: 390px;
+}
+
+#s404-preview .s404-page {
+  min-height: 27rem;
+  border-radius: 0 0 0.375rem 0.375rem;
+}
+
+@media (max-width: 1100px) {
+  .s404-admin {
+    grid-template-columns: minmax(17rem, 22rem) minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .s404-admin {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .s404-preview-column {
+    position: static;
+  }
+
+  .s404-editor-actions .s404-jump-preview {
+    display: inline-block;
+  }
+}
+
+@media (max-width: 782px) {
+  .s404-settings {
+    --s404-admin-offset: 46px;
+  }
+}
+
+@media (max-width: 600px) {
+  .s404-settings {
+    --s404-admin-offset: 0px;
+  }
+
+  .s404-editor-actions {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+
+  #s404-save-status {
+    margin-inline-end: auto;
+  }
+
+  #s404-preview .s404-page {
+    min-height: 23rem;
+  }
+}
+
+.s404-settings [hidden] {
+  display: none;
+}
