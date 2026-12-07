@@ -60,8 +60,12 @@
   letter-spacing: -0.08em;
 }
 
-.s404-code-number {
+.s404-page .s404-code-number {
   display: inline-block;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
 }
 
 .s404-panel {
