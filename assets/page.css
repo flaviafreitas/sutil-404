@@ -1,0 +1,206 @@
+.s404-body {
+  margin: 0;
+  container-type: inline-size;
+}
+
+.s404-page {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(1.25rem, 6cqw, 5rem);
+  background: linear-gradient(140deg, var(--s404-background), var(--s404-background-end)), #fff;
+  color: var(--s404-foreground);
+  font: 400 1rem/1.55 system-ui, sans-serif;
+}
+
+.s404-page [hidden] {
+  display: none;
+}
+
+.s404-background-image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.s404-background-image:not([hidden]) + .s404-content::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: rgb(0, 0, 0, var(--s404-overlay));
+  content: "";
+}
+
+.s404-content {
+  display: grid;
+  width: min(100%, 38rem);
+  overflow-wrap: anywhere;
+  border-radius: var(--s404-radius);
+  background: var(--s404-surface);
+}
+
+.s404-code,
+.s404-panel {
+  box-sizing: border-box;
+  padding-inline: clamp(1.25rem, 5cqw, 3.5rem);
+}
+
+.s404-page .s404-code {
+  margin: 0;
+  padding-block-start: 2rem;
+  color: inherit;
+  font: 800 clamp(4rem, 14cqw, 8rem)/0.9 system-ui, sans-serif;
+  letter-spacing: -0.08em;
+}
+
+.s404-code-number {
+  display: inline-block;
+}
+
+.s404-panel {
+  padding-block: 1.5rem 2.25rem;
+}
+
+.s404-page--centered {
+  text-align: center;
+}
+
+.s404-page--centered .s404-message {
+  margin-inline: auto;
+}
+
+.s404-page--centered .s404-content,
+.s404-page--split .s404-content {
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.16);
+}
+
+.s404-page--split .s404-code {
+  padding-block: 1.5rem;
+  border-radius: var(--s404-radius) var(--s404-radius) 0 0;
+  background: var(--s404-accent);
+  color: var(--s404-button-text);
+  text-align: center;
+}
+
+@container (min-width: 42rem) {
+  .s404-page--split .s404-content {
+    width: min(100%, 63rem);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+  .s404-page--split .s404-code {
+    display: grid;
+    place-items: center;
+    border-radius: var(--s404-radius) 0 0 var(--s404-radius);
+  }
+  .s404-page--split .s404-panel {
+    padding-block: 4.5rem;
+  }
+}
+.s404-logo {
+  display: inline-block;
+  width: auto;
+  height: var(--s404-logo-height);
+  max-width: 100%;
+  object-fit: contain;
+  margin-block-end: 1rem;
+}
+
+.s404-page .s404-title {
+  margin: 0;
+  color: inherit;
+  font: 650 clamp(1.9rem, 5cqw, 3rem)/1.15 system-ui, sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.s404-page .s404-message {
+  max-width: 35ch;
+  margin-block: 1rem 1.75rem;
+  color: inherit;
+}
+
+.s404-page .s404-button {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--s404-radius);
+  background: var(--s404-accent);
+  color: var(--s404-button-text);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.s404-page .s404-button[hidden] {
+  display: none;
+}
+
+.s404-page a.s404-button:hover {
+  text-decoration: underline;
+}
+
+.s404-page a.s404-button:focus-visible {
+  outline: 2px solid var(--s404-foreground);
+  outline-offset: 4px;
+}
+
+.s404-page .s404-footer {
+  margin-block: 1.5rem 0;
+  font-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .s404-code-number[data-s404-animation=fade] {
+    animation: s404-glow 3.5s ease-in-out infinite;
+  }
+  .s404-code-number[data-s404-animation=rise] {
+    animation: s404-float 3.2s ease-in-out infinite;
+  }
+  .s404-code-number[data-s404-animation=zoom] {
+    animation: s404-pulse 2.8s ease-in-out infinite;
+  }
+  .s404-code-number[data-s404-animation=bounce] {
+    animation: s404-bounce 2.4s ease-in-out infinite;
+  }
+}
+@keyframes s404-glow {
+  0%, 100% {
+    text-shadow: none;
+  }
+  50% {
+    text-shadow: 0 0 0.22em color-mix(in srgb, currentColor 45%, transparent);
+  }
+}
+@keyframes s404-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.12em);
+  }
+}
+@keyframes s404-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+@keyframes s404-bounce {
+  0%, 55%, 100% {
+    transform: translateY(0);
+  }
+  28% {
+    transform: translateY(-0.14em);
+  }
+  67% {
+    transform: translateY(-0.04em);
+  }
+}
