@@ -1,0 +1,14 @@
+{
+  "name": "flaviafreitas/sutil-404",
+  "description": "WordPress 404 page customizer with responsive layouts and a live preview.",
+  "type": "wordpress-plugin",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://github.com/flaviafreitas/sutil-404",
+  "support": {
+    "issues": "https://github.com/flaviafreitas/sutil-404/issues",
+    "source": "https://github.com/flaviafreitas/sutil-404"
+  },
+  "require": {
+    "php": ">=7.4"
+  }
+}
