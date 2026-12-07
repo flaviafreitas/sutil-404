@@ -47,7 +47,7 @@ return array(
         'Panel and button' => 'Painel e botão',
         'Panel color' => 'Cor do painel',
         'Button and accent color' => 'Cor do botão e do destaque',
-        'Corner radius' => 'Arredondamento dos cantos',
+        'Corner radius (px)' => 'Arredondamento dos cantos (px)',
         'Logo' => 'Logotipo',
         'Logo image' => 'Imagem do logotipo',
         'Logo height (px)' => 'Altura do logotipo (px)',

@@ -76,7 +76,8 @@ expect_same(
     'Rejects an opacity outside the picker range'
 );
 expect_same( Options::defaults()['background'], $options['background'], 'Rejects an invalid background color' );
-expect_same( 8, $options['radius'], 'Rejects an unsupported corner radius' );
+expect_same( 9, $options['radius'], 'Accepts a custom corner radius' );
+expect_same( 0, Options::sanitize( array( 'radius' => '0' ) )['radius'], 'Accepts square corners' );
 expect_same( 90, $options['overlay'], 'Caps the image overlay at 90 percent' );
 expect_same( 24, $options['logo_height'], 'Enforces the minimum logo height' );
 expect_same( 0, $options['logo_id'], 'Rejects an array as an image ID' );

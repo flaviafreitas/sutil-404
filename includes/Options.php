@@ -10,7 +10,6 @@ final class Options
 {
     public const LAYOUTS    = array( 'centered', 'split', 'minimal' );
     public const ANIMATIONS = array( 'none', 'fade', 'rise', 'zoom', 'bounce' );
-    public const RADII      = array( 0, 8, 16 );
 
     public static function defaults(): array
     {
@@ -114,9 +113,6 @@ final class Options
             if ( is_int( $value ) || ( is_string( $value ) && ctype_digit( $value ) ) ) {
                 $options[ $key ] = max( 0, (int) $value );
             }
-        }
-        if ( ! in_array( $options['radius'], self::RADII, true ) ) {
-            $options['radius'] = $defaults['radius'];
         }
         $options['logo_height'] = min( 160, max( 24, $options['logo_height'] ) );
         $options['overlay']     = min( 90, $options['overlay'] );

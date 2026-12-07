@@ -121,11 +121,11 @@
       return field.checked;
     }
     if (numberKeys.includes(key)) {
-      const value = field.value === '' ? defaults[key] : Number(field.value);
-      if (field.type === 'select-one') {
-        return value;
-      }
-      return Math.min(Number(field.max), Math.max(Number(field.min), Math.round(value)));
+      const value = Math.round(Number(field.value));
+      const max = field.max === '' ? Infinity : Number(field.max);
+      return field.value === '' || !Number.isSafeInteger(value)
+        ? defaults[key]
+        : Math.min(max, Math.max(Number(field.min), value));
     }
     if (colorKeys.includes(key)) {
       return readColor(field);
@@ -231,8 +231,8 @@
         }
       } else if (numberKeys.includes(key)) {
         const field = fields[key];
-        const valid = key === 'radius' ? [0, 8, 16].includes(value)
-          : Number.isInteger(value) && value >= Number(field.min) && value <= Number(field.max);
+        const valid = Number.isSafeInteger(value) && value >= Number(field.min) &&
+          (field.max === '' || value <= Number(field.max));
         if (!valid) {
           throw new Error('Invalid number');
         }

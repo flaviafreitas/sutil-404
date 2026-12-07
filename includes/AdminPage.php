@@ -171,7 +171,7 @@ final class AdminPage
                                 <?php
                                 self::color( 'card_background', __( 'Panel color', 'sutil-404' ), $options['card_background'] );
                                 self::color( 'accent', __( 'Button and accent color', 'sutil-404' ), $options['accent'] );
-                                self::select( 'radius', __( 'Corner radius', 'sutil-404' ), array( 0 => '0 px', 8 => '8 px', 16 => '16 px' ), $options );
+                                self::input( 'radius', __( 'Corner radius (px)', 'sutil-404' ), $options, 'number', array( 0 ) );
                                 ?>
                             </details>
                             <details class="s404-disclosure">
@@ -236,7 +236,8 @@ final class AdminPage
             <?php else : ?>
                 <?php if ( 'range' === $type ) : ?><output id="s404-overlay-value" aria-hidden="true"><?php echo esc_html( $options[ $key ] . '%' ); ?></output><?php endif; ?>
                 <input type="<?php echo esc_attr( $type ); ?>" name="<?php echo esc_attr( SUTIL_404_OPTION . '[' . $key . ']' ); ?>" value="<?php echo esc_attr( $options[ $key ] ); ?>" data-s404-field="<?php echo esc_attr( $key ); ?>"
-                    <?php if ( $limits ) : ?>min="<?php echo esc_attr( $limits[0] ); ?>" max="<?php echo esc_attr( $limits[1] ); ?>"<?php endif; ?>>
+                    <?php if ( isset( $limits[0] ) ) : ?>min="<?php echo esc_attr( $limits[0] ); ?>"<?php endif; ?>
+                    <?php if ( isset( $limits[1] ) ) : ?>max="<?php echo esc_attr( $limits[1] ); ?>"<?php endif; ?>>
             <?php endif; ?>
         </label>
         <?php
