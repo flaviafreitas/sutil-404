@@ -114,3 +114,7 @@ add_filter( 'sutil_404_css_vars', static function ( array $variables ): array {
 $styles = Styles::variables( Options::get() );
 expect_same( true, strpos( $styles, '--s404-radius:12px' ) !== false, 'Accepts a valid CSS property override' );
 expect_same( false, strpos( $styles, 'display:none' ) !== false, 'Rejects an invalid CSS property override' );
+
+expect_same( '', ErrorPageRenderer::logoUrl( 0 ), 'Does not fall back to the site logo when no plugin logo is selected' );
+expect_same( 'https://example.test/logo-12.png', ErrorPageRenderer::logoUrl( 12 ), 'Uses the explicitly selected plugin logo' );
+expect_same( '', ErrorPageRenderer::logoUrl( 99 ), 'Does not replace a missing attachment with the site logo' );
