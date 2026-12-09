@@ -43,7 +43,7 @@
   function updateEditorState() {
     const layout = readField('layout');
     const hasPanel = layout !== 'minimal' || !!readField('background_end') || !!Number(fields.background_id.value);
-    const hasLogo = !!(fields.logo_id.dataset.url || form.dataset.siteLogo);
+    const hasLogo = !!fields.logo_id.dataset.url;
     fields.button.closest('.s404-field').hidden = !fields.home_button.checked;
     fields.logo_height.closest('.s404-field').hidden = !hasLogo;
     fields.logo_height.readOnly = !hasLogo;
@@ -168,7 +168,7 @@
     style.setProperty('--s404-radius', readField('radius') + 'px');
     style.setProperty('--s404-logo-height', readField('logo_height') + 'px');
 
-    setImage(page.querySelector('.s404-logo'), fields.logo_id.dataset.url || form.dataset.siteLogo);
+    setImage(page.querySelector('.s404-logo'), fields.logo_id.dataset.url);
     setImage(page.querySelector('.s404-background-image'), fields.background_id.dataset.url);
     for (const node of page.querySelectorAll('[data-s404-text]')) {
       node.textContent = readField(node.dataset.s404Text);
