@@ -35,3 +35,9 @@ Use the WordPress filters `sutil_404_defaults` for default values, `sutil_404_op
 See [Contributing](CONTRIBUTING.md) for tests and Sass compilation, [Changelog](CHANGELOG.md) for version history, and [Security](SECURITY.md) for private reporting.
 
 The live settings preview was inspired by [Sutil Login](https://github.com/HeyRenan/sutil-login). Sutil 404 is licensed under the [GPL v2 or later](LICENSE).
+
+### Theme integration
+
+The public 404 page inherits the site's body and heading font families. A logo is shown only when one is selected in the plugin settings; removing it also clears the preview.
+
+For block themes, the plugin renders the `header` and `footer` template parts when they exist. Without those parts, the page still loads WordPress styles, fonts, scripts and hooks, with no theme-compat header or footer. Classic themes retain their layout when both `header.php` and `footer.php` exist; otherwise the plugin uses its own document shell.
