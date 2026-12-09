@@ -102,7 +102,7 @@ final class AdminPage
         );
         ?>
         <div class="wrap s404-settings">
-            <form action="options.php" method="post" id="s404-form" data-defaults="<?php echo esc_attr( wp_json_encode( $defaults ) ); ?>" data-site-logo="<?php echo esc_url( ErrorPageRenderer::logoUrl( 0 ) ); ?>">
+            <form action="options.php" method="post" id="s404-form" data-defaults="<?php echo esc_attr( wp_json_encode( $defaults ) ); ?>">
                 <?php settings_fields( self::GROUP ); ?>
                 <header class="s404-editor-header">
                     <div class="s404-editor-title">
