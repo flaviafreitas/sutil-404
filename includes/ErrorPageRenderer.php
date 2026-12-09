@@ -27,6 +27,41 @@ final class ErrorPageRenderer
         return dirname( __DIR__ ) . '/templates/404.php';
     }
 
+    public static function renderPage(): void
+    {
+        status_header( 404 );
+        nocache_headers();
+
+        $options = Options::get();
+
+        if ( ! wp_is_block_theme() && locate_template( 'header.php' ) && locate_template( 'footer.php' ) ) {
+            add_filter( 'body_class', static function ( array $classes ): array {
+                $classes[] = 's404-body';
+                return $classes;
+            } );
+
+            get_header();
+            self::render( $options );
+            get_footer();
+            return;
+        }
+
+        $header = self::themePart( 'header' );
+        $footer = self::themePart( 'footer' );
+
+        require dirname( __DIR__ ) . '/templates/document.php';
+    }
+
+    private static function themePart( string $area ): string
+    {
+        if ( ! wp_is_block_theme() || ! get_block_template( get_stylesheet() . '//' . $area, 'wp_template_part' ) ) {
+            return '';
+        }
+
+        $attributes = wp_json_encode( array( 'slug' => $area, 'tagName' => $area ) );
+        return do_blocks( '<!-- wp:template-part ' . $attributes . ' /-->' );
+    }
+
     public static function documentTitle(): string
     {
         return esc_html( Options::get()['title'] . ' | ' . get_bloginfo( 'name', 'display' ) );
@@ -44,8 +79,7 @@ final class ErrorPageRenderer
 
     public static function logoUrl( int $id ): string
     {
-        $url = self::imageUrl( $id );
-        return '' !== $url ? $url : self::imageUrl( (int) get_theme_mod( 'custom_logo', 0 ) );
+        return self::imageUrl( $id );
     }
 
     public static function imageUrl( int $id ): string
