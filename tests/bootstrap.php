@@ -57,3 +57,13 @@ function is_404()
 require dirname( __DIR__ ) . '/includes/Styles.php';
 require dirname( __DIR__ ) . '/includes/Options.php';
 require dirname( __DIR__ ) . '/includes/ErrorPageRenderer.php';
+
+function get_theme_mod( $name, $default = false )
+{
+    return 'custom_logo' === $name ? 42 : $default;
+}
+
+function wp_get_attachment_image_url( $id, $size )
+{
+    return in_array( $id, array( 12, 42 ), true ) ? 'https://example.test/logo-' . $id . '.png' : false;
+}
